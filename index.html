@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al Barsha Auto Garage — Car Repair &amp; Servicing in Al Barsha 1, Dubai</title>
+<meta name="description" content="Car repair and servicing in Al Barsha 1, Dubai. Engine diagnostics, brakes, A/C re-gas, tyres and batteries. Message us on WhatsApp for a price and a time, usually within the hour.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23064E3B'/%3E%3Cg fill='none' stroke='%23EA580C' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='7'/%3E%3Cpath d='M16 6.5v3M16 22.5v3M6.5 16h3M22.5 16h3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Palette: design-encyclopedia #31 "Hyperlocal Services".
+   CTA fill is hue-locked off the brief's #EA580C (H 20.5, S 90.2)
+   with lightness dropped 48%->40% so white text clears WCAG AA.
+   #EA580C is retained as accent: focus ring, icon strokes, edge
+   highlights, stat underscores, shadow tint.
+   ============================================================ */
+:root{
+  --primary:#059669;
+  --secondary:#10B981;
+  --accent:#EA580C;
+  --bg:#ECFDF5;
+  --ink:#064E3B;
+  --card:#FFFFFF;
+  --muted:#E8F1F3;
+  --border:#A7F3D0;
+
+  --cta:#C2490A;          /* white on this = 4.9:1  AA */
+  --cta-hover:#B84509;    /* 5.4:1 */
+  --cta-active:#A53E08;   /* 6.4:1 */
+  --cta-ink:#B84509;      /* orange TEXT on white = 5.4:1 */
+
+  /* spacing — these ten values are the only ones used */
+  --s1:4px;  --s2:8px;  --s3:12px; --s4:16px; --s5:24px;
+  --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+
+  --r-card:10px; --r-img:12px; --r-well:8px;
+
+  --shadow-elevated:
+    0 1px 2px rgba(6,78,59,.06),
+    0 4px 8px -2px rgba(6,78,59,.08),
+    0 12px 24px -6px rgba(6,78,59,.10);
+  --shadow-floating:
+    0 2px 4px rgba(6,78,59,.10),
+    0 8px 16px -4px rgba(194,73,10,.24),
+    0 20px 40px -8px rgba(194,73,10,.20);
+  --shadow-sticky:
+    0 -2px 8px rgba(6,78,59,.08),
+    0 -8px 24px rgba(6,78,59,.10);
+
+  --ease:cubic-bezier(.22,1,.36,1);
+
+  /* Bebas is condensed; fallbacks chosen to minimise swap reflow */
+  --font-display:'Bebas Neue','Oswald','Arial Narrow','Haettenschweiler',sans-serif;
+  --font-body:'Source Sans 3','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px;scroll-padding-bottom:88px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:18px;
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+/* reserve room for the sticky bar so it never covers the footer */
+@media (max-width:767px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px) + var(--s4))}
+}
+
+img{max-width:100%;display:block}
+svg{display:block}
+figure{margin:0}
+a{color:inherit;text-decoration:none}   /* preflight is off — own the anchor reset */
+
+h1,h2,h3,.numeral{
+  font-family:var(--font-display);
+  font-weight:400;              /* Bebas ships 400 only — never synth-bold it */
+  text-transform:uppercase;
+  margin:0;
+}
+h1{font-size:54px;line-height:.92;letter-spacing:.01em}
+h2{font-size:36px;line-height:.95;letter-spacing:.01em}
+h3{font-size:24px;line-height:1;letter-spacing:.02em}
+p{margin:0}
+p + p{margin-top:var(--s4)}
+
+.eyebrow{
+  font-size:16px;font-weight:600;line-height:1.3;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.small{font-size:16px;line-height:1.5}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--s5);padding-right:var(--s5)}
+.section{padding-top:var(--s8);padding-bottom:var(--s8)}
+.band{padding-top:var(--s7);padding-bottom:var(--s7)}
+.ink-surface{background:var(--ink);color:#fff}
+.ink-surface h2{color:#fff}
+
+/* workshop hazard-stripe rule — reads garage, not wellness */
+.hazard{
+  height:6px;border:0;margin:0;
+  background:repeating-linear-gradient(45deg,
+    rgba(234,88,12,.10) 0 12px,
+    rgba(234,88,12,0)  12px 24px), var(--ink);
+}
+
+/* ---------- THE CTA (rung 100 — the only filled element) ---------- */
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s3);
+  min-height:60px;padding:0 var(--s5);
+  background:var(--cta);color:#fff;
+  font-family:var(--font-body);font-size:20px;font-weight:700;line-height:1.2;
+  letter-spacing:.01em;text-decoration:none;
+  border:0;border-radius:var(--r-card);
+  box-shadow:var(--shadow-floating), inset 0 1px 0 rgba(234,88,12,.55);
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform 180ms var(--ease),box-shadow 180ms ease,background-color 180ms ease;
+}
+.cta--block{display:flex;width:100%}
+.cta:hover{background:var(--cta-hover);transform:translateY(-2px)}
+.cta:active{background:var(--cta-active);transform:translateY(0) scale(.98)}
+.cta:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.cta svg{flex:none}
+
+/* ---------- subordinate interactive rungs ---------- */
+.link{                                   /* rung 20/25 — text only, never filled */
+  color:var(--ink);font-weight:600;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;
+  display:inline-flex;align-items:center;gap:var(--s2);
+  border-radius:var(--r-well);touch-action:manipulation;
+  transition:transform 180ms var(--ease),color 180ms ease;
+}
+.link:hover{color:var(--cta-ink)}
+.link:active{transform:scale(.98)}
+.link:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.ink-surface .link{color:var(--border)}
+.ink-surface .link:hover{color:#fff}
+.ink-surface .link:focus-visible{box-shadow:0 0 0 3px var(--ink),0 0 0 6px #fff}
+
+.skip{
+  position:absolute;left:var(--s4);top:-100px;z-index:60;
+  background:#fff;color:var(--ink);font-weight:700;
+  padding:var(--s3) var(--s5);border-radius:var(--r-card);
+  box-shadow:var(--shadow-elevated);text-decoration:none;
+  transition:transform 180ms var(--ease);
+}
+.skip:focus{top:var(--s4);outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+
+/* ---------- header ---------- */
+.header{
+  background:var(--bg);border-bottom:1px solid var(--border);
+  position:relative;z-index:20;
+}
+.header__inner{
+  min-height:64px;display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s4);padding-top:var(--s3);padding-bottom:var(--s3);
+}
+.wordmark{
+  font-family:var(--font-display);font-size:24px;line-height:1;
+  letter-spacing:.02em;text-transform:uppercase;color:var(--ink);
+  text-decoration:none;display:block;
+}
+.wordmark span{display:block;font-family:var(--font-body);font-size:16px;
+  font-weight:600;letter-spacing:.08em;line-height:1.3;text-transform:uppercase}
+.header__phone{font-size:18px}
+.header__nav{display:none}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;isolation:isolate;
+  background:var(--ink);                 /* image failure degrades to this, text still 9.7:1 */
+  min-height:88vh;min-height:88svh;
+  display:flex;align-items:flex-end;
+  padding-top:var(--s8);padding-bottom:var(--s7);
+  overflow:hidden;
+}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-3}
+/* colour-treatment layer (required by guardrails) — also what makes the text safe */
+.hero__mult{position:absolute;inset:0;background:var(--primary);mix-blend-mode:multiply;z-index:-2}
+.hero__scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,
+    rgba(6,78,59,.92) 0%,
+    rgba(6,78,59,.86) 34%,
+    rgba(6,78,59,.62) 66%,
+    rgba(6,78,59,.45) 100%);
+}
+.hero__inner{color:#fff;max-width:640px}
+.hero .eyebrow{color:var(--border)}
+.hero h1{color:#fff;margin-top:var(--s3)}
+.hero__sub{font-size:20px;line-height:1.55;margin-top:var(--s4);color:#fff}
+.hero__cta{margin-top:var(--s6)}
+.hero__status{margin-top:var(--s5);font-size:17px;font-weight:600;color:#fff}
+
+/* ---------- trust row ---------- */
+/* mobile: 1 col / 3 rows. A 3-across grid at 390px forces labels under 16px. */
+.stats{display:grid;gap:var(--s3)}
+.stat{
+  display:flex;align-items:center;gap:var(--s4);
+  min-height:88px;padding:var(--s3) 0;
+  border-bottom:1px solid rgba(167,243,208,.28);
+}
+.stats .stat:last-child{border-bottom:0}
+.stat__num{
+  font-family:var(--font-display);font-size:48px;line-height:.9;letter-spacing:.01em;
+  color:#fff;width:132px;flex:none;position:relative;
+}
+.stat__num::after{content:"";position:absolute;left:0;bottom:-6px;width:44px;height:2px;background:var(--accent)}
+.stat__label{font-size:17px;line-height:1.4;color:var(--border);font-weight:600}
+
+/* ---------- services ---------- */
+/* Cards are deliberately NON-interactive: six "Book" buttons would be six
+   competing CTAs and the hierarchy collapses. One CTA follows the grid. */
+.grid-services{display:grid;gap:var(--s4);margin-top:var(--s6)}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);
+  box-shadow:var(--shadow-elevated);            /* card vs bg is 1.1:1 — shadow does the work */
+  padding:var(--s5);display:flex;align-items:stretch;gap:var(--s4);
+}
+.card__well{
+  width:56px;height:56px;flex:none;border-radius:var(--r-well);
+  background:var(--bg);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+}
+.card__well svg{width:32px;height:32px}
+/* descriptions run 2 or 3 lines, which left the prices sitting at different
+   heights across the row. Body fills the card, price is pushed to the bottom,
+   so every price in a row lands on the same baseline. */
+.card__body{display:flex;flex-direction:column;flex:1}
+.card__body h3{margin-bottom:var(--s2)}
+.card__desc{font-size:18px;line-height:1.5}
+.card__price{margin-top:auto;padding-top:var(--s4);font-size:17px;font-weight:700;color:var(--cta-ink)}
+
+/* ---------- cta band ---------- */
+.ctaband{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);text-align:center}
+.ctaband__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;z-index:-2}
+.ctaband__mult{position:absolute;inset:0;background:var(--primary);mix-blend-mode:multiply;z-index:-1}
+.ctaband h2{color:#fff;max-width:16ch;margin:0 auto}
+.ctaband__cta{margin-top:var(--s6)}
+.ctaband__phone{margin-top:var(--s5);font-size:18px}
+
+/* ---------- proof strip ---------- */
+.grid-proof{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);margin-top:var(--s6)}
+.shot{margin:0}
+.shot__frame{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:var(--r-img);aspect-ratio:4/5;background:var(--ink);
+  box-shadow:var(--shadow-elevated);
+}
+.shot__frame img{width:100%;height:100%;object-fit:cover}
+/* .42, not .55 — at .55 the multiply flattened these into near-monochrome green
+   and they stopped reading as photographs of a real workshop, which is the only
+   reason this section exists. Enough tint for family resemblance, no more. */
+.shot__mult{position:absolute;inset:0;background:var(--primary);mix-blend-mode:multiply;opacity:.42}
+.shot__grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,78,59,.60),rgba(6,78,59,0) 55%)}
+.shot figcaption{margin-top:var(--s3);font-size:16px;font-weight:600;line-height:1.5}
+
+/* ---------- how it works ---------- */
+.steps{display:grid;gap:var(--s5);margin-top:var(--s6);counter-reset:step}
+.step{display:flex;gap:var(--s4);align-items:flex-start;position:relative}
+.step__num{
+  font-family:var(--font-display);font-size:40px;line-height:.9;letter-spacing:.02em;
+  color:var(--cta-ink);width:56px;flex:none;
+}
+.step__body h3{margin-bottom:var(--s2)}
+.step + .step{padding-top:var(--s5);border-top:2px solid var(--border)}
+
+/* ---------- map + hours ---------- */
+.mapgrid{display:grid;gap:var(--s6);margin-top:var(--s6)}
+.map{
+  position:relative;isolation:isolate;overflow:hidden;
+  /* 1/1 on phones — at 4/3 the map was only ~256px tall and the "Open in
+     Google Maps" affordance crowded it. Square gives the map room to read. */
+  border-radius:var(--r-img);aspect-ratio:1/1;background:var(--muted);
+  box-shadow:var(--shadow-elevated);border:1px solid var(--border);display:block;
+  color:var(--ink);text-decoration:none;
+}
+.map:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.map__fallback{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+/* a full-width interactive map inside a long scroll swallows vertical swipes —
+   the user drags the map and thinks the page is stuck. Tap opens Maps instead. */
+@media (max-width:767px){.map iframe{pointer-events:none}}
+.map__pill{
+  position:absolute;right:var(--s4);bottom:var(--s4);z-index:2;
+  background:#fff;color:var(--ink);font-size:16px;font-weight:700;
+  padding:var(--s3) var(--s4);border-radius:var(--r-card);
+  box-shadow:var(--shadow-elevated);display:inline-flex;align-items:center;gap:var(--s2);
+}
+.addr{font-size:18px;line-height:1.65}
+.addr strong{display:block;font-size:20px}
+.hours{margin-top:var(--s6);border-top:1px solid var(--border)}
+.hours__row{
+  display:flex;justify-content:space-between;gap:var(--s4);
+  padding:var(--s3) var(--s3);border-bottom:1px solid var(--border);font-size:18px;
+}
+/* 342px of usable width can't hold "Saturday – Thursday" + the time on one
+   line at 18px; both wrapped and the row read as broken. Abbreviate + pin. */
+.hours__row > span{white-space:nowrap}
+.hours__row--now{background:var(--bg);font-weight:700}
+.open-now{margin-top:var(--s5);font-size:18px;font-weight:700;color:var(--ink)}
+.map__cta{margin-top:var(--s6)}
+
+/* ---------- footer ---------- */
+.footer{background:var(--ink);color:var(--bg)}
+.footer .wordmark{color:#fff}
+.footer__inner{display:grid;gap:var(--s5);text-align:center;justify-items:center}
+.footer__legal{font-size:16px;line-height:1.6;color:var(--border)}
+
+/* ---------- sticky mobile bar ---------- */
+/* Default state is VISIBLE. JS adds .is-hidden on load and removes it past the
+   hero sentinel — so if JS fails the bar is permanently visible. Degrades
+   toward more access, never less. */
+.stickybar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:#fff;border-top:1px solid var(--border);
+  box-shadow:var(--shadow-sticky);
+  padding:var(--s2) var(--s5) calc(var(--s2) + env(safe-area-inset-bottom,0px));
+  display:flex;gap:var(--s3);
+  transition:transform 220ms var(--ease),opacity 160ms linear;
+}
+.stickybar.is-hidden{transform:translateY(100%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.stickybar{transition:none}}
+@media (min-width:768px){.stickybar{display:none}}
+
+.sb-btn{
+  min-height:56px;display:flex;align-items:center;justify-content:center;gap:var(--s2);
+  border-radius:var(--r-card);font-size:17px;font-weight:700;line-height:1.2;
+  letter-spacing:.01em;text-decoration:none;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform 180ms var(--ease),box-shadow 180ms ease,background-color 180ms ease;
+}
+.sb-btn:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.sb-btn:active{transform:scale(.98)}
+/* rung 40 — outlined, no fill. Unequal widths encode hierarchy before colour does. */
+.sb-call{flex:0 0 40%;background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.sb-call:hover{background:var(--muted)}
+/* rung 100 — same label, same destination as every other CTA on the page */
+.sb-book{flex:1 1 60%;background:var(--cta);color:#fff;box-shadow:var(--shadow-floating)}
+.sb-book:hover{background:var(--cta-hover)}
+.sb-book:active{background:var(--cta-active)}
+
+/* ============================================================
+   TABLET  >=768px
+   ============================================================ */
+@media (min-width:768px){
+  .wrap{padding-left:var(--s7);padding-right:var(--s7)}
+  .section{padding-top:var(--s9);padding-bottom:var(--s9)}
+  .band{padding-top:var(--s8);padding-bottom:var(--s8)}
+  h1{font-size:72px}
+  h2{font-size:44px;line-height:.94}
+  .header{position:sticky;top:0}
+  .header__inner{min-height:80px}
+  .header__nav{display:flex;align-items:center;gap:var(--s5)}
+  .header__nav a{color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;
+    border-radius:var(--r-well);transition:color 180ms ease}
+  .header__nav a:hover{color:var(--cta-ink)}
+  .header__nav a:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+  .hero{min-height:640px;align-items:center;padding-top:var(--s9);padding-bottom:var(--s9)}
+  .stats{grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+  .stat{flex-direction:column;align-items:flex-start;border-bottom:0;gap:var(--s3);min-height:0}
+  .stat__num{width:auto;font-size:64px}
+  .grid-services{grid-template-columns:repeat(2,1fr);gap:var(--s5)}
+  .grid-proof{grid-template-columns:repeat(4,1fr);gap:var(--s5)}
+  .shot__frame{aspect-ratio:3/4}
+  .steps{grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+  .step + .step{padding-top:0;border-top:0}
+  .step{flex-direction:column}
+  .mapgrid{grid-template-columns:58% 1fr;gap:var(--s7);align-items:start}
+  .map{aspect-ratio:auto;min-height:460px}
+  .footer__inner{grid-template-columns:1fr auto;text-align:left;justify-items:start;align-items:center}
+}
+
+/* ============================================================
+   DESKTOP  >=1024px
+   ============================================================ */
+@media (min-width:1024px){
+  h1{font-size:92px;line-height:.90}
+  h2{font-size:56px}
+  h3{font-size:28px}
+  body{font-size:19px}
+  .hero__sub{font-size:22px}
+  .cta{font-size:21px;min-height:64px;padding:0 var(--s6)}
+  .stat__num{font-size:80px}
+  .step__num{font-size:56px}
+  .grid-services{grid-template-columns:repeat(3,1fr)}
+  .card{flex-direction:column;padding:var(--s6)}
+  .card__well{width:64px;height:64px}
+  .card__well svg{width:40px;height:40px}
+}
+</style>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // preflight OFF: the Play CDN injects its reset at runtime, i.e. AFTER the
+  // <style> block above, and its `h1{font-size:inherit}` was flattening every
+  // heading to body size. This file ships its own reset, so preflight is
+  // redundant as well as harmful.
+  // Semantic names only — no default Tailwind colour is reachable.
+  tailwind.config = {
+    corePlugins: { preflight: false },
+    theme: { extend: { colors: {
+      ink:'#064E3B', surface:'#ECFDF5', card:'#FFFFFF', muted:'#E8F1F3',
+      hairline:'#A7F3D0', primary:'#059669', secondary:'#10B981',
+      accent:'#EA580C', cta:'#C2490A', 'cta-hover':'#B84509', 'cta-active':'#A53E08'
+    }}}
+  };
+</script>
+</head>
+
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+
+<!-- ============ 1 · HEADER ============ -->
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="wordmark" href="#top">Al Barsha Auto Garage<span>Al Barsha 1 · Dubai</span></a>
+
+    <nav class="header__nav" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#find">Find us</a>
+    </nav>
+
+    <a class="link header__phone" href="tel:+971501234567">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.5 3h3l1.5 4.5-2 1.4a12.5 12.5 0 0 0 6.1 6.1l1.4-2L21 14.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3z"/>
+      </svg>
+      050 123 4567
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 2 · HERO ============ -->
+<section class="hero">
+  <img class="hero__img"
+       src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=1400&q=75&auto=format&fit=crop"
+       alt="A mechanic working on a car engine in the workshop" fetchpriority="high" decoding="async">
+  <div class="hero__mult" aria-hidden="true"></div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="hero__inner">
+      <p class="eyebrow">Al Barsha 1 · Dubai</p>
+      <h1>Car trouble? We'll sort it today.</h1>
+      <p class="hero__sub">Engine, brakes, A/C and tyres — fixed properly by the same team since 2008.</p>
+
+      <div class="hero__cta">
+        <a class="cta cta--block" id="book"
+           href="https://wa.me/971501234567?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service%20for%20my%20car.">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.53 3.75 1.45 5.31L2 22l4.98-1.6a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2zm5.72 13.9c-.24.68-1.4 1.3-1.93 1.34-.5.05-1.13.07-1.82-.11a15.6 15.6 0 0 1-6.3-4.62c-.47-.62-1.24-1.77-1.24-3.38 0-1.6.85-2.4 1.15-2.72a1.2 1.2 0 0 1 .87-.4h.62c.2 0 .47-.08.73.56.27.65.92 2.25 1 2.41.08.16.13.35.03.56-.11.2-.16.33-.32.5-.16.18-.34.4-.48.53-.16.16-.33.33-.14.65.19.32.83 1.37 1.78 2.22 1.22 1.09 2.25 1.43 2.57 1.59.32.16.5.13.69-.08.19-.22.8-.93 1.01-1.25.21-.32.42-.27.71-.16.29.11 1.85.87 2.17 1.03.32.16.53.24.61.37.08.14.08.78-.16 1.46z"/>
+          </svg>
+          Book a service on WhatsApp
+        </a>
+      </div>
+
+      <!-- no day range here: "Sat–Thu" implied closed Friday, contradicting the
+           Friday hours in the table below. The hours table owns the schedule. -->
+      <p class="hero__status">Open now · until 8:00 PM · Open 7 days</p>
+    </div>
+  </div>
+</section>
+<span id="sentinel" aria-hidden="true"></span>
+
+<!-- ============ 3 · TRUST ROW ============ -->
+<section class="ink-surface band">
+  <div class="wrap">
+    <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">By the numbers</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat__num">18</div>
+        <div class="stat__label">Years in Al Barsha</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">40,000+</div>
+        <div class="stat__label">Cars serviced</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">4.8 ★</div>
+        <div class="stat__label">From 610 Google reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="hazard">
+
+<!-- ============ 4 · SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <h2>Everything your car needs, under one roof</h2>
+
+    <div class="grid-services">
+
+      <article class="card">
+        <div class="card__well">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3c0 0-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9z"/>
+            <path d="M9.5 13.5h5"/><path d="M10.5 16h3"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3>Oil &amp; Filter Change</h3>
+          <p class="card__desc">Full synthetic or mineral, filter swapped, levels topped, out in 40 minutes.</p>
+          <p class="card__price">From AED 180</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__well">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="12" r="7.5"/><circle cx="11" cy="12" r="2.5"/>
+            <path d="M11 4.5v2M11 17.5v2M3.5 12h2M16.5 12h2"/>
+            <path d="M18 7.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3>Brakes &amp; Suspension</h3>
+          <p class="card__desc">Pads, discs, shocks and bushes. Free brake check with any service.</p>
+          <p class="card__price">From AED 320</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__well">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/>
+            <path d="M12 6l-2 2M12 6l2 2M12 18l-2-2M12 18l2-2"/>
+            <path d="M6.2 9.4l.4-2.8M17.8 14.6l-.4 2.8M6.2 14.6l.4 2.8M17.8 9.4l-.4-2.8"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3>A/C Service &amp; Re-gas</h3>
+          <p class="card__desc">Dubai summer ready. Leak test, compressor check, full re-gas.</p>
+          <p class="card__price">From AED 250</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__well">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+            <path d="M6 12.5h2.2l1.4-3.2 2 6.4 1.6-4.4 1.1 1.2H18"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3>Engine Diagnostics</h3>
+          <p class="card__desc">Warning light on? We read the fault codes and explain them plainly.</p>
+          <p class="card__price">From AED 150</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__well">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/>
+            <path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>
+            <path d="M6.6 6.6l2 2M17.4 17.4l-2-2M6.6 17.4l2-2M17.4 6.6l-2 2"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3>Tyres &amp; Alignment</h3>
+          <p class="card__desc">All major brands fitted, balanced and aligned while you wait.</p>
+          <p class="card__price">From AED 200</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__well">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="7" width="19" height="10.5" rx="2"/>
+            <path d="M7 7V4.8h3V7M14 7V4.8h3V7"/>
+            <path d="M12.6 9.8l-2.4 3.1h3l-1.4 2.6"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3>Battery &amp; Electrical</h3>
+          <p class="card__desc">Dead battery, alternator or wiring fault — tested and replaced same day.</p>
+          <p class="card__price">From AED 220</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · CTA BAND ============ -->
+<section class="ctaband band ink-surface">
+  <img class="ctaband__img"
+       src="https://images.unsplash.com/photo-1723099971299-3789db53604c?w=1400&q=75&auto=format&fit=crop"
+       alt="" aria-hidden="true" decoding="async">
+  <div class="ctaband__mult" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Know what you need? Message us.</h2>
+    <div class="ctaband__cta">
+      <a class="cta" href="https://wa.me/971501234567?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service%20for%20my%20car.">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.53 3.75 1.45 5.31L2 22l4.98-1.6a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2zm5.72 13.9c-.24.68-1.4 1.3-1.93 1.34-.5.05-1.13.07-1.82-.11a15.6 15.6 0 0 1-6.3-4.62c-.47-.62-1.24-1.77-1.24-3.38 0-1.6.85-2.4 1.15-2.72a1.2 1.2 0 0 1 .87-.4h.62c.2 0 .47-.08.73.56.27.65.92 2.25 1 2.41.08.16.13.35.03.56-.11.2-.16.33-.32.5-.16.18-.34.4-.48.53-.16.16-.33.33-.14.65.19.32.83 1.37 1.78 2.22 1.22 1.09 2.25 1.43 2.57 1.59.32.16.5.13.69-.08.19-.22.8-.93 1.01-1.25.21-.32.42-.27.71-.16.29.11 1.85.87 2.17 1.03.32.16.53.24.61.37.08.14.08.78-.16 1.46z"/>
+        </svg>
+        Book a service on WhatsApp
+      </a>
+    </div>
+    <p class="ctaband__phone">Prefer to talk? <a class="link" href="tel:+971501234567">Call 050 123 4567</a></p>
+  </div>
+</section>
+
+<!-- ============ 6 · PROOF STRIP ============ -->
+<section class="section">
+  <div class="wrap">
+    <h2>Real work, real bays, real people</h2>
+
+    <div class="grid-proof">
+      <figure class="shot">
+        <div class="shot__frame">
+          <img src="https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?w=700&q=75&auto=format&fit=crop" alt="A technician fitting a tyre in the workshop" loading="eager" decoding="async">
+          <div class="shot__mult" aria-hidden="true"></div><div class="shot__grad" aria-hidden="true"></div>
+        </div>
+        <figcaption>Tyre fitting &amp; balancing</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__frame">
+          <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=700&q=75&auto=format&fit=crop" alt="Motor oil being refilled in an engine bay" loading="eager" decoding="async">
+          <div class="shot__mult" aria-hidden="true"></div><div class="shot__grad" aria-hidden="true"></div>
+        </div>
+        <figcaption>Oil &amp; filter service</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__frame">
+          <img src="https://images.unsplash.com/photo-1593699199342-59b40e08f0ac?w=700&q=75&auto=format&fit=crop" alt="A car wheel and brake assembly" loading="eager" decoding="async">
+          <div class="shot__mult" aria-hidden="true"></div><div class="shot__grad" aria-hidden="true"></div>
+        </div>
+        <figcaption>Brake &amp; hub work</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot__frame">
+          <img src="https://images.unsplash.com/photo-1675034743372-672c3c3f8377?w=700&q=75&auto=format&fit=crop" alt="Tyres stacked in the garage store" loading="eager" decoding="async">
+          <div class="shot__mult" aria-hidden="true"></div><div class="shot__grad" aria-hidden="true"></div>
+        </div>
+        <figcaption>All major tyre brands in stock</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="hazard">
+
+<!-- ============ 7 · HOW IT WORKS ============ -->
+<section class="section" id="how" style="background:var(--muted)">
+  <div class="wrap">
+    <h2>Three steps, no paperwork</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">01</div>
+        <div class="step__body">
+          <h3>Send us a message</h3>
+          <p class="card__desc">Tell us the car and the problem on WhatsApp. A photo helps if something looks wrong.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">02</div>
+        <div class="step__body">
+          <h3>We reply with a price</h3>
+          <p class="card__desc">A clear price and a time slot, usually within the hour. No surprises later.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">03</div>
+        <div class="step__body">
+          <h3>Drop it in, or we collect</h3>
+          <p class="card__desc">Bring the car down, or we'll pick it up free anywhere in Al Barsha.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · MAP + HOURS ============ -->
+<section class="section" id="find">
+  <div class="wrap">
+    <h2>Behind Mall of the Emirates</h2>
+
+    <div class="mapgrid">
+      <a class="map" href="https://www.google.com/maps/dir/?api=1&destination=Al+Barsha+1+Dubai" aria-label="Open Al Barsha Auto Garage in Google Maps for directions">
+        <!-- structural fallback: if the iframe is blank this designed panel shows through -->
+        <svg class="map__fallback" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="300" fill="#E8F1F3"/>
+          <g stroke="#A7F3D0" stroke-width="6" fill="none">
+            <path d="M-10 70h420M-10 190h420M80 -10v320M250 -10v320"/>
+          </g>
+          <g stroke="#A7F3D0" stroke-width="3" fill="none" opacity=".7">
+            <path d="M-10 130h420M170 -10v320M330 -10v320"/>
+          </g>
+          <path d="M200 118c-13 0-23 10-23 23 0 17 23 40 23 40s23-23 23-40c0-13-10-23-23-23z" fill="#EA580C"/>
+          <circle cx="200" cy="141" r="8" fill="#E8F1F3"/>
+        </svg>
+        <iframe
+          src="https://maps.google.com/maps?q=Al%20Barsha%201%2C%20Dubai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Map showing Al Barsha Auto Garage, Al Barsha 1, Dubai"
+          loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <span class="map__pill">Open in Google Maps
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+      </a>
+
+      <div>
+        <p class="addr">
+          <strong>Al Barsha Auto Garage</strong>
+          Shop 4, Street 12, Al Barsha 1<br>
+          Behind Mall of the Emirates<br>
+          Dubai, United Arab Emirates
+        </p>
+
+        <div class="hours">
+          <div class="hours__row hours__row--now">
+            <span>Sat – Thu</span>
+            <span>8:00 AM – 8:00 PM</span>
+          </div>
+          <div class="hours__row">
+            <span>Friday</span>
+            <span>2:00 PM – 8:00 PM</span>
+          </div>
+          <div class="hours__row" style="border-bottom:0">
+            <span>Public holidays</span>
+            <span>Call ahead</span>
+          </div>
+        </div>
+
+        <p class="open-now">Open now until 8:00 PM</p>
+
+        <div class="map__cta">
+          <a class="cta cta--block" href="https://wa.me/971501234567?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service%20for%20my%20car.">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.53 3.75 1.45 5.31L2 22l4.98-1.6a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2zm5.72 13.9c-.24.68-1.4 1.3-1.93 1.34-.5.05-1.13.07-1.82-.11a15.6 15.6 0 0 1-6.3-4.62c-.47-.62-1.24-1.77-1.24-3.38 0-1.6.85-2.4 1.15-2.72a1.2 1.2 0 0 1 .87-.4h.62c.2 0 .47-.08.73.56.27.65.92 2.25 1 2.41.08.16.13.35.03.56-.11.2-.16.33-.32.5-.16.18-.34.4-.48.53-.16.16-.33.33-.14.65.19.32.83 1.37 1.78 2.22 1.22 1.09 2.25 1.43 2.57 1.59.32.16.5.13.69-.08.19-.22.8-.93 1.01-1.25.21-.32.42-.27.71-.16.29.11 1.85.87 2.17 1.03.32.16.53.24.61.37.08.14.08.78-.16 1.46z"/>
+            </svg>
+            Book a service on WhatsApp
+          </a>
+        </div>
+
+        <p style="margin-top:var(--s5)">
+          <a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Al+Barsha+1+Dubai">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Get directions
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 9 · FOOTER ============ -->
+<footer class="footer band ink-surface">
+  <div class="wrap footer__inner">
+    <div>
+      <span class="wordmark">Al Barsha Auto Garage<span>Al Barsha 1 · Dubai</span></span>
+      <p class="footer__legal" style="margin-top:var(--s4)">
+        Shop 4, Street 12, Al Barsha 1, Dubai<br>
+        Sat–Thu 8:00 AM – 8:00 PM · Fri 2:00 PM – 8:00 PM<br>
+        Trade Licence 000000<br>
+        © 2026 Al Barsha Auto Garage
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--s3)">
+      <a class="link" href="tel:+971501234567">Call 050 123 4567</a>
+      <a class="link" href="https://wa.me/971501234567?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service%20for%20my%20car.">WhatsApp us</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE BAR ============ -->
+<div class="stickybar" id="stickybar">
+  <a class="sb-btn sb-call" href="tel:+971501234567">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6.5 3h3l1.5 4.5-2 1.4a12.5 12.5 0 0 0 6.1 6.1l1.4-2L21 14.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3z"/>
+    </svg>
+    Call
+  </a>
+  <a class="sb-btn sb-book" href="https://wa.me/971501234567?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service%20for%20my%20car.">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.53 3.75 1.45 5.31L2 22l4.98-1.6a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2zm5.72 13.9c-.24.68-1.4 1.3-1.93 1.34-.5.05-1.13.07-1.82-.11a15.6 15.6 0 0 1-6.3-4.62c-.47-.62-1.24-1.77-1.24-3.38 0-1.6.85-2.4 1.15-2.72a1.2 1.2 0 0 1 .87-.4h.62c.2 0 .47-.08.73.56.27.65.92 2.25 1 2.41.08.16.13.35.03.56-.11.2-.16.33-.32.5-.16.18-.34.4-.48.53-.16.16-.33.33-.14.65.19.32.83 1.37 1.78 2.22 1.22 1.09 2.25 1.43 2.57 1.59.32.16.5.13.69-.08.19-.22.8-.93 1.01-1.25.21-.32.42-.27.71-.16.29.11 1.85.87 2.17 1.03.32.16.53.24.61.37.08.14.08.78-.16 1.46z"/>
+    </svg>
+    Book on WhatsApp
+  </a>
+</div>
+
+<script>
+// The bar's default CSS state is visible. JS hides it, then reveals it once the
+// hero CTA has scrolled away — and never hides it again. If this script fails to
+// run, the bar simply stays visible: degrade toward more access, never less.
+(function () {
+  var bar = document.getElementById('stickybar');
+  var sentinel = document.getElementById('sentinel');
+  if (!bar || !sentinel || !('IntersectionObserver' in window)) return;
+
+  bar.classList.add('is-hidden');
+
+  new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting && entries[0].boundingClientRect.top < 0) {
+      bar.classList.remove('is-hidden');
+    }
+  }, { threshold: 0 }).observe(sentinel);
+})();
+</script>
+</body>
+</html>
